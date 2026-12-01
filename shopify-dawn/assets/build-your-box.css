@@ -1,0 +1,401 @@
+/* ==========================================================================
+   Solis Botanicals — Build Your Box & Grouped Cart Drawer Styles (Dawn)
+   ========================================================================== */
+
+.solis-byb {
+  padding: 4.8rem 0 6.4rem;
+}
+
+.solis-byb__header {
+  max-width: 68rem;
+  margin-bottom: 3.2rem;
+}
+
+.solis-byb__eyebrow {
+  font-size: 1.2rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c6239;
+  font-weight: 600;
+  margin: 0 0 0.8rem;
+}
+
+.solis-byb__title {
+  margin: 0;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  line-height: 1.12;
+}
+
+.solis-byb__subtitle {
+  margin: 1.2rem 0 0;
+  font-size: 1.5rem;
+  opacity: 0.82;
+}
+
+.solis-byb__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36rem;
+  gap: 3.2rem;
+  align-items: start;
+}
+
+.solis-byb__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.solis-byb-card {
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  border-radius: 1.4rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.solis-byb-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.08);
+}
+
+.solis-byb-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #f5f1ea;
+  overflow: hidden;
+}
+
+.solis-byb-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.solis-byb-card__tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #44403c;
+}
+
+.solis-byb-card__body {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  flex: 1;
+}
+
+.solis-byb-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.solis-byb-card__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.solis-byb-card__price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.solis-byb-card__select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(28, 25, 23, 0.2);
+  background: #faf8f5;
+  font-size: 1.3rem;
+}
+
+.solis-byb-card__add {
+  margin-top: auto;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Sticky Box Builder Panel */
+.solis-byb__summary {
+  position: sticky;
+  top: 2.4rem;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 1.6rem;
+  padding: 2.2rem;
+  box-shadow: 0 16px 40px rgba(28, 25, 23, 0.06);
+}
+
+.solis-byb__summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.solis-byb__summary-title {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.solis-byb__progress-label {
+  margin: 0.3rem 0 0;
+  font-size: 1.3rem;
+  color: #78716c;
+}
+
+.solis-byb__reset {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  text-decoration: underline;
+  cursor: pointer;
+  color: #57534e;
+}
+
+.solis-byb__meter {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: #ede9e0;
+  overflow: hidden;
+  margin: 1.4rem 0 1.8rem;
+}
+
+.solis-byb__meter-fill {
+  height: 100%;
+  background: #8c6239;
+  transition: width 220ms ease;
+}
+
+.solis-byb__slots {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.solis-byb-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  border: 1px solid #d6cfc2;
+  background: #faf7f2;
+}
+
+.solis-byb-slot--empty {
+  border-style: dashed;
+  background: transparent;
+  justify-content: center;
+  color: #a8a29e;
+  font-size: 1.3rem;
+  padding: 1.4rem 1.2rem;
+}
+
+.solis-byb-slot__left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.solis-byb-slot__thumb {
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 0.6rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.solis-byb-slot__name {
+  font-size: 1.35rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.solis-byb-slot__meta {
+  font-size: 1.2rem;
+  color: #78716c;
+}
+
+.solis-byb-slot__remove {
+  background: none;
+  border: none;
+  color: #b91c1c;
+  font-size: 1.25rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.solis-byb__note {
+  margin-bottom: 1.6rem;
+}
+
+.solis-byb__note-label {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.solis-byb__note-input {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(28, 25, 23, 0.2);
+  font-size: 1.35rem;
+}
+
+.solis-byb__total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(28, 25, 23, 0.12);
+  margin-bottom: 1.4rem;
+  font-size: 1.45rem;
+}
+
+.solis-byb__submit {
+  width: 100%;
+  justify-content: center;
+}
+
+.solis-byb__status {
+  margin: 1rem 0 0;
+  font-size: 1.3rem;
+  min-height: 1.8rem;
+  color: #166534;
+}
+
+/* Grouped Box Card inside Dawn Cart Drawer & Cart Page */
+.solis-cart-box {
+  border: 1px solid rgba(28, 25, 23, 0.16);
+  border-radius: 1.2rem;
+  padding: 1.4rem;
+  background: #faf8f4;
+  margin-bottom: 1.4rem;
+}
+
+.solis-cart-box__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.solis-cart-box__collage {
+  display: grid;
+  grid-template-columns: repeat(3, 3.6rem);
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.solis-cart-box__collage img {
+  width: 3.6rem;
+  height: 3.6rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(28, 25, 23, 0.1);
+}
+
+.solis-cart-box__title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.solis-cart-box__note {
+  margin: 0.4rem 0 0;
+  font-size: 1.2rem;
+  color: #8c6239;
+}
+
+.solis-cart-box__items {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  background: #ffffff;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1.25rem;
+}
+
+.solis-cart-box__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.solis-cart-box__qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(28, 25, 23, 0.2);
+  border-radius: 0.6rem;
+  background: #ffffff;
+}
+
+.solis-cart-box__qty button {
+  padding: 0.4rem 1rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+
+.solis-cart-box__qty span {
+  padding: 0 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.solis-cart-box__remove {
+  background: none;
+  border: none;
+  color: #b91c1c;
+  font-size: 1.25rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 1080px) {
+  .solis-byb__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .solis-byb__summary {
+    position: static;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .solis-byb__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .solis-byb__grid {
+    grid-template-columns: 1fr;
+  }
+}

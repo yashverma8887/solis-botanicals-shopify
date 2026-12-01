@@ -1,0 +1,78 @@
+<section class="solis-benefits color-{{ section.settings.color_scheme }} gradient" style="padding: 4.8rem 0;">
+  <div class="page-width">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 2rem;">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }} style="padding: 2.2rem; border-radius: 1.4rem; border: 1px solid rgba(28, 25, 23, 0.12); background: #ffffff;">
+          <p style="font-size: 1.2rem; font-weight: 700; color: #8c6239; margin: 0 0 0.6rem;">0{{ forloop.index }}</p>
+          <h2 style="font-size: 1.8rem; margin: 0 0 0.8rem;">{{ block.settings.title | escape }}</h2>
+          <p style="font-size: 1.4rem; opacity: 0.8; margin: 0;">{{ block.settings.text | escape }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solis Ritual Pillars",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cold-Pressed Botanicals"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Small-batch extracts crafted without synthetic fragrance, parabens, or silicones."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Solis Ritual Pillars",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Cold-Pressed Botanicals",
+            "text": "Small-batch extracts crafted without synthetic fragrance, parabens, or silicones."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Curated 3-Step Boxes",
+            "text": "Mix and match any 3 essentials into a single gift-ready box with one click."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Refillable Amber Glass",
+            "text": "UV-protective apothecary packaging designed to keep active plant oils potent."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

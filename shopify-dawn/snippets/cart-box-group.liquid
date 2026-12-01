@@ -1,0 +1,97 @@
+{%- comment -%}
+  Solis Botanicals — Grouped Box Cart Renderer
+  Renders all cart line items sharing the same `_box_id` property together as ONE box.
+  Usage inside snippets/cart-drawer.liquid & sections/main-cart-items.liquid:
+    1) Maintain `rendered_box_ids` before looping `for item in cart.items`
+    2) Render `{% render 'cart-box-group', item: item, cart: cart, rendered_box_ids: rendered_box_ids %}`
+{%- endcomment -%}
+
+{%- liquid
+  assign box_id = ''
+  assign box_name = 'Custom 3-Piece Ritual Box'
+  assign gift_note = ''
+
+  for prop in item.properties
+    if prop.first == '_box_id'
+      assign box_id = prop.last
+    elsif prop.first == '_box_name' and prop.last != blank
+      assign box_name = prop.last
+    elsif prop.first == 'Gift Note' and prop.last != blank
+      assign gift_note = prop.last
+    endif
+  endfor
+-%}
+
+{%- if box_id != blank -%}
+  {%- assign box_token = '|' | append: box_id | append: '|' -%}
+  {%- unless rendered_box_ids contains box_token -%}
+    {%- liquid
+      assign box_total_price = 0
+      assign box_keys = ''
+      assign box_qty = item.quantity
+    -%}
+
+    {%- capture box_thumbs -%}
+      {%- for b_item in cart.items -%}
+        {%- for prop in b_item.properties -%}
+          {%- if prop.first == '_box_id' and prop.last == box_id -%}
+            {%- assign box_total_price = box_total_price | plus: b_item.final_line_price -%}
+            {%- assign box_keys = box_keys | append: b_item.key | append: ',' -%}
+            {%- if b_item.image -%}
+              <img src="{{ b_item.image | image_url: width: 120 }}" alt="{{ b_item.product.title | escape }}" loading="lazy">
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    <div
+      class="solis-cart-box"
+      data-box-id="{{ box_id | escape }}"
+      data-box-keys="{{ box_keys | escape }}"
+      data-box-qty="{{ box_qty }}"
+    >
+      <div class="solis-cart-box__collage">
+        {{ box_thumbs }}
+      </div>
+
+      <div class="solis-cart-box__top">
+        <div>
+          <h4 class="solis-cart-box__title">{{ box_name | escape }}</h4>
+          {%- if gift_note != blank -%}
+            <p class="solis-cart-box__note">Gift Note: &ldquo;{{ gift_note | escape }}&rdquo;</p>
+          {%- endif -%}
+        </div>
+        <strong>{{ box_total_price | money }}</strong>
+      </div>
+
+      <ul class="solis-cart-box__items">
+        {%- assign idx = 0 -%}
+        {%- for b_item in cart.items -%}
+          {%- for prop in b_item.properties -%}
+            {%- if prop.first == '_box_id' and prop.last == box_id -%}
+              {%- assign idx = idx | plus: 1 -%}
+              <li>
+                <span>{{ idx }}. {{ b_item.product.title | escape }}</span>
+                {%- unless b_item.variant.title == 'Default Title' -%}
+                  <span style="opacity: 0.7;">({{ b_item.variant.title | escape }})</span>
+                {%- endunless -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+
+      <div class="solis-cart-box__actions">
+        <div class="solis-cart-box__qty" role="group" aria-label="Box quantity">
+          <button type="button" data-box-action="decrease" aria-label="Decrease box quantity">&minus;</button>
+          <span>{{ box_qty }}</span>
+          <button type="button" data-box-action="increase" aria-label="Increase box quantity">+</button>
+        </div>
+        <button type="button" class="solis-cart-box__remove" data-box-action="remove">
+          Remove Box
+        </button>
+      </div>
+    </div>
+  {%- endunless -%}
+{%- endif -%}

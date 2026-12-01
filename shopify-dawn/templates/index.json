@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "solis_hero": {
+      "type": "solis-hero",
+      "settings": {
+        "eyebrow": "Solis Botanicals · Small-Batch Skincare",
+        "heading": "Sun-steeped botanicals for calm daily rituals.",
+        "body": "Formulated with Kashmiri saffron, vetiver root, and wild rosehip. Pick any 3 essentials in our custom Build Your Box experience.",
+        "primary_label": "Build Your 3-Piece Box",
+        "primary_link": "/pages/build-your-box",
+        "secondary_label": "Shop Bestsellers",
+        "secondary_link": "/collections/all",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "solis_pillars": {
+      "type": "solis-ritual-benefits",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Cold-Pressed Botanicals",
+            "text": "Small-batch extracts crafted without synthetic fragrance, parabens, or silicones."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Curated 3-Step Boxes",
+            "text": "Mix and match any 3 essentials into a single gift-ready box with one click."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Refillable Amber Glass",
+            "text": "UV-protective apothecary packaging designed to keep active plant oils potent."
+          }
+        }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Botanical Essentials",
+        "collection": "all",
+        "products_to_show": 6,
+        "columns_desktop": 3,
+        "show_view_all": true,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "solis_hero",
+    "solis_pillars",
+    "featured_collection"
+  ]
+}

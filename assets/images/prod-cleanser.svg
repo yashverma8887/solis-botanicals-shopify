@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Oat and Honey Cleanser pump bottle">
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#faf5ea"/><stop offset="100%" stop-color="#ede2cb"/></linearGradient>
+    <linearGradient id="lbottle" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8dcc6"/><stop offset="100%" stop-color="#cbb896"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#lbg)"/>
+  <ellipse cx="200" cy="338" rx="74" ry="13" fill="rgba(45,35,15,0.16)"/>
+  <rect x="145" y="138" width="110" height="198" rx="22" fill="url(#lbottle)"/>
+  <rect x="160" y="188" width="80" height="94" rx="4" fill="#ffffff"/>
+  <text x="200" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#292524" letter-spacing="2">SOLIS</text>
+  <text x="200" y="250" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8c6239" letter-spacing="1.2">OAT CLEANSER</text>
+  <rect x="184" y="102" width="32" height="36" rx="4" fill="#292524"/>
+  <path d="M180,90 L236,90 L236,102 L180,102 Z" fill="#1c1917"/>
+</svg>

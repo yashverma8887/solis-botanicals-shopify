@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Saffron Glow Serum amber dropper bottle">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8f2e8"/><stop offset="100%" stop-color="#ece0cd"/></linearGradient>
+    <linearGradient id="sglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cc7e35"/><stop offset="55%" stop-color="#8b4717"/><stop offset="100%" stop-color="#4b2207"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#sbg)"/>
+  <ellipse cx="200" cy="336" rx="74" ry="14" fill="rgba(45,25,10,0.16)"/>
+  <rect x="148" y="138" width="104" height="196" rx="22" fill="url(#sglass)"/>
+  <rect x="163" y="156" width="14" height="158" rx="7" fill="rgba(255,255,255,0.2)"/>
+  <rect x="162" y="196" width="76" height="92" rx="4" fill="#fcfaf5"/>
+  <text x="200" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#292524" letter-spacing="3">SOLIS</text>
+  <text x="200" y="256" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8c6239" letter-spacing="1.5">SAFFRON GLOW</text>
+  <rect x="180" y="106" width="40" height="34" rx="4" fill="#292524"/>
+  <path d="M188,106 L188,80 C188,68 212,68 212,80 L212,106 Z" fill="#1c1917"/>
+</svg>

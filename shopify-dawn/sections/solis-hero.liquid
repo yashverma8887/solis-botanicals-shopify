@@ -1,0 +1,108 @@
+<section class="solis-hero color-{{ section.settings.color_scheme }} gradient" style="padding: 5.6rem 0;">
+  <div class="page-width" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 4rem; align-items: center;">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}
+        <p style="font-size: 1.2rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8c6239; font-weight: 600; margin: 0 0 1rem;">
+          {{ section.settings.eyebrow | escape }}
+        </p>
+      {%- endif -%}
+      <h1 style="font-size: clamp(3.2rem, 4.8vw, 5.2rem); line-height: 1.08; margin: 0 0 1.6rem;">
+        {{ section.settings.heading | escape }}
+      </h1>
+      <p style="font-size: 1.6rem; line-height: 1.6; opacity: 0.85; max-width: 52rem; margin: 0 0 2.4rem;">
+        {{ section.settings.body | escape }}
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.2rem;">
+        {%- if section.settings.primary_label != blank -%}
+          <a href="{{ section.settings.primary_link }}" class="button button--primary">
+            {{ section.settings.primary_label | escape }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a href="{{ section.settings.secondary_link }}" class="button button--secondary">
+            {{ section.settings.secondary_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div style="border-radius: 1.8rem; overflow: hidden; background: #efeae1; aspect-ratio: 4 / 3;">
+      {%- if section.settings.image != blank -%}
+        <img
+          src="{{ section.settings.image | image_url: width: 1100 }}"
+          alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+          loading="eager"
+          style="width: 100%; height: 100%; object-fit: cover; display: block;"
+        >
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solis Botanicals Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Solis Botanicals · Small-Batch Skincare"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sun-steeped botanicals for calm daily rituals."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Description",
+      "default": "Formulated with Kashmiri saffron, vetiver root, and wild rosehip. Pick any 3 essentials in our custom Build Your Box experience."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary CTA label",
+      "default": "Build Your 3-Piece Box"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary CTA label",
+      "default": "Shop All Rituals"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero editorial image"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Solis Botanicals Hero"
+    }
+  ]
+}
+{% endschema %}

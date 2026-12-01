@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "build_your_box": {
+      "type": "build-your-box",
+      "settings": {
+        "eyebrow": "Curated Ritual Bundle · No Apps",
+        "heading": "Build Your 3-Piece Botanical Box",
+        "subheading": "Choose any 3 essentials below, add an optional gift note, and add your complete box to cart in one click.",
+        "collection": "all",
+        "products_limit": 9,
+        "box_size": 3,
+        "box_title": "Custom 3-Piece Ritual Box",
+        "enable_gift_note": true,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "build_your_box"
+  ]
+}

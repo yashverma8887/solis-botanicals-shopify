@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Box | Solis Botanicals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/storefront.css" />
+</head>
+<body>
+  <div class="announcement-bar">
+    Build Your 3-Piece Ritual Box · Added as One Unified Box in Cart · Free Express Shipping
+  </div>
+
+  <header class="dawn-header">
+    <div class="container dawn-header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open mobile menu" aria-expanded="false">&#9776;</button>
+
+      <a href="index.html" class="dawn-logo">Solis Botanicals</a>
+
+      <nav class="dawn-nav" aria-label="Store navigation">
+        <a href="index.html">Home</a>
+        <a href="build-your-box.html" class="active">Build Your Box</a>
+        <a href="index.html#essentials">Bestsellers</a>
+        <a href="index.html#pillars">Our Philosophy</a>
+      </nav>
+
+      <div class="dawn-actions">
+        <button type="button" class="bag-btn" data-open-cart>
+          Bag (<span data-bag-count>0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-menu-drawer" class="mobile-menu-drawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="build-your-box.html">Build Your 3-Piece Box</a>
+    <a href="index.html#essentials">Botanical Essentials</a>
+    <a href="index.html#pillars">Our Philosophy</a>
+  </nav>
+
+  <main>
+    <section class="byb-section">
+      <div class="container">
+        <div style="max-width: 680px; margin-bottom: 28px;">
+          <p class="eyebrow">Curated Ritual Bundle · Zero Shopify Apps</p>
+          <h1 style="font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; margin: 0 0 10px;">
+            Build Your 3-Piece Botanical Box
+          </h1>
+          <p style="color: var(--ink-muted); margin: 0;">
+            Pick any 3 essentials below, add an optional gift note, and click once to add them together to your cart as a single grouped box.
+          </p>
+        </div>
+
+        <div class="byb-layout">
+          <div id="byb-product-grid" class="byb-grid"></div>
+
+          <aside class="box-summary" aria-label="Custom box builder">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+              <div>
+                <h2 style="margin: 0; font-size: 1.15rem;">Custom 3-Piece Ritual Box</h2>
+                <p style="margin: 4px 0 0; font-size: 0.86rem; color: var(--ink-muted);">
+                  <span id="box-count-el">0</span> / 3 items selected
+                </p>
+              </div>
+              <button type="button" id="reset-box-btn" style="background: none; border: none; text-decoration: underline; font-size: 0.85rem; color: var(--ink-muted);">Reset</button>
+            </div>
+
+            <div class="meter"><div id="box-meter-fill" class="meter-fill"></div></div>
+            <div id="box-slots-container" class="slots-list"></div>
+
+            <div style="margin-bottom: 14px;">
+              <label for="gift-note-input" style="font-size: 0.84rem; font-weight: 600;">Optional Gift Note</label>
+              <input id="gift-note-input" type="text" maxlength="140" class="note-input" placeholder="e.g., Wishing you calm mornings" />
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border-stone); font-size: 0.95rem;">
+              <span>Box Total (3 items)</span>
+              <strong id="box-total-el">₹0</strong>
+            </div>
+
+            <button type="button" id="submit-box-btn" class="submit-box-btn" disabled>
+              Pick 3 more items
+            </button>
+
+            <pre id="api-payload-log" class="api-log"></pre>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dawn-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="dawn-logo" style="font-size: 1.3rem; margin-bottom: 10px;">Solis Botanicals</div>
+          <p style="font-size: 0.88rem; color: #a8a29e; max-width: 320px; margin: 0;">
+            Rebranded Shopify Dawn storefront preview with native Liquid + Cart API &ldquo;Build Your Box&rdquo; bundling (zero apps).
+          </p>
+        </div>
+        <div>
+          <h4 style="margin: 0 0 12px; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.1em; color: #e2b87b;">Shop</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="build-your-box.html">Build Your Box</a></li>
+            <li><a href="index.html#essentials">Botanical Essentials</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin: 0 0 12px; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.1em; color: #e2b87b;">Care</h4>
+          <ul class="footer-links">
+            <li>hello@solisbotanicals.in</li>
+            <li>Shipping &amp; Returns</li>
+            <li>New Delhi · India</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top: 18px; font-size: 0.8rem; color: #a8a29e; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <span>&copy; 2026 Solis Botanicals · Dawn Theme Customisation</span>
+        <span>Built by Yash Verma for Cultre Boat Assignment</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-drawer">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border-stone); margin-bottom: 14px;">
+          <h3 style="margin: 0; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase;">Your Bag</h3>
+          <button type="button" id="close-cart-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-stone); background: #fff;">Close &times;</button>
+        </div>
+        <p style="font-size: 0.82rem; color: var(--ink-muted); margin: 0 0 14px;">
+          All 3 selected items carry a shared <code>_box_id</code> property so the cart groups them into <strong>one box</strong> with unified quantity and remove controls.
+        </p>
+        <div id="cart-items-container"></div>
+      </div>
+      <div style="border-top: 1px solid var(--border-stone); padding-top: 16px;">
+        <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 12px;">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-el">₹0</span>
+        </div>
+        <button type="button" id="checkout-demo-btn" class="btn-solis btn-solis-primary" style="width: 100%;">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/storefront.js"></script>
+</body>
+</html>
