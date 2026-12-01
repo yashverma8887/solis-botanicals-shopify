@@ -1,4 +1,4 @@
-# Solis Botanicals — Shopify Dawn Rebrand & "Build Your Box" (Task 2)
+# Solis Botanicals — Shopify Dawn Rebrand & "Build Your Box" 
 
 Complete **zero-app** Shopify Dawn customization + interactive storefront preview built for the Cultre Boat Web Developer Assignment.
 
